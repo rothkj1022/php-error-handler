@@ -113,7 +113,7 @@ class PHPErrorHandler {
 			$output = "<b>Warning:</b> $errstr in <b>$errfile</b> on line <b>$errline</b>";
 		} else if (in_array($errno, $this->config['noticeTypes']) && $this->config['handleNotices']) {
 			$output = "<b>Notice:</b> $errstr in <b>$errfile</b> on line <b>$errline</b>";
-		} else if (in_array($errno, array(E_STRICT))) {
+		} else if ($errno === 2048) { // E_STRICT; the constant is deprecated in PHP 8.4, so use its value
 			//$output = "<b>Strict Standards:</b> $errstr in <b>$errfile</b> on line <b>$errline</b>";
 		} else {
 			//$output = "<b>Unknown error type [$errno]:</b> $errstr in <b>$errfile</b> on line <b>$errline</b>";
